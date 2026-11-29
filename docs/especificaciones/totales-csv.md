@@ -77,7 +77,8 @@ la suma exacta de sus filas.
 - Sin precio del RNT ese día: `rnt_valor` vacío. La sincronización pide el
   de cada 31/12 y el del día; el plan gratuito de CoinGecko solo da el
   último año, así que un 31/12 más viejo se queda vacío si no se bajó
-  antes (el de un 31/12, una vez bajado, se guarda). El del día no
+  antes (el de un 31/12, una vez bajado, se guarda). El del 31/12/2024
+  (0,2255 $) va fijo en la app. El del día no
   existe hasta que empieza en UTC (la 01:00 o las 02:00 en España): si
   sincronizas antes, sale vacío hasta la siguiente sincronización.
 - USDT en el vault sin su coste: `saldo_wallet`.

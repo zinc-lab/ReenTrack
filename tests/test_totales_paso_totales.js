@@ -371,6 +371,10 @@ assert("ganancias_base_general y ganancias_ventas, cada una de su campo", raros.
   raros.get("2025-12-31|ganancias_ventas|").eur === 1);
 sb.__r = { informes: { 2025: { avisos: [], inversiones_activas: { fecha_corte: "2025-12-31", inmuebles: null, vault: null, otros: null } } }, registros: [], resumen: {}, nombres: new Map() };
 const sinCierre = porClave(vm.runInContext("totFilas(__r, [], { tipos_bce: { '2025-12-31': 1.2 } })", sb));
+sb.__r = { informes: { 2024: { avisos: [], inversiones_activas: { fecha_corte: "2024-12-31", inmuebles: { filas: [], subtotal_eur: 0 }, vault: vaultOk,
+  otros: { filas: [fila("RNT", "RNT", 100, 5)] } } } }, registros: [], resumen: { 2024: {} }, nombres: new Map() };
+const fijo = porClave(vm.runInContext("totFilas(__r, [], { tipos_bce: { '2024-12-31': 1.25 } })", sb)).get("2024-12-31|rnt_valor|");
+assert("RNT a 31/12/2024 sin precio en tus datos: el fijo (100 × 0,2255 $ = 22,55 $, 18,04 €), «si»", r2(fijo.usd) === 22.55 && r2(fijo.eur) === 18.04 && fijo.completo, fijo);
 assert("sin el apartado II: rnt_unidades vacío y «no»", sinCierre.get("2025-12-31|rnt_unidades|").cantidad === null && !sinCierre.get("2025-12-31|rnt_unidades|").completo);
 assert("sin el apartado II del informe: coste, valor nominal, vault, wallet y RNT vacíos y «no»",
   ["coste_compra", "valor_nominal", "saldo_wallet", "rnt_valor", "rnt_coste_compra", "saldo_vault"].every(c => sinCierre.get("2025-12-31|" + c + "|").eur === null &&

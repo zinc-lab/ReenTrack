@@ -15,6 +15,9 @@
    ===================================================================== */
 
 const TOT_CABECERA = "fecha_corte,concepto,inmueble,pais,importe_eur,importe_usd,completo,cantidad";
+/* Precio del RNT (USD) de un 31/12 de hace más de un año, que CoinGecko
+   gratis ya no da (visto en coingecko.com). Solo si no hay uno en tus datos. */
+const TOT_PRECIOS_RNT_FIJOS = { "2024-12-31": 0.2255 };
 
 /* ----------------------------- Funciones puras ----------------------------- */
 
@@ -112,7 +115,7 @@ function totFilas(resultado, registros, cache) {
     fila("saldo_wallet", usdWallet === null ? null : aEur(usdWallet), usdWallet, !pyVerdad(vault.usdt_sin_coste));
     const rnt = de("RNT", "RNT");
     const tokensRnt = otros === null ? null : (rnt ? rnt.cantidad : 0);
-    const precio = precioValido(precios[corte]) ? precios[corte] : null;
+    const precio = precioValido(precios[corte]) ? precios[corte] : TOT_PRECIOS_RNT_FIJOS[corte] || null;
     const usdRnt = tokensRnt === null ? null : tokensRnt <= 1e-9 ? 0 : precio === null ? null : tokensRnt * precio;
     fila("rnt_valor", usdRnt === null ? null : aEur(usdRnt), usdRnt, true);
     fila("rnt_unidades", null, null, true, "", tokensRnt);
